@@ -2,34 +2,43 @@
 <html lang="zh-CN">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="robots" content="noindex,nofollow">
-  <title>三创原型 · 下载</title>
-  <style>
-    :root{color-scheme:dark;font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
-    *{box-sizing:border-box}
-    body{margin:0;min-height:100vh;display:grid;place-items:center;background:#10151a;color:#f3f6f8;padding:24px}
-    main{width:min(100%,520px)}
-    .eyebrow{font-size:12px;letter-spacing:.16em;color:#81a4b5}
-    h1{font-size:clamp(28px,6vw,38px);margin:12px 0 26px;font-weight:650}
-    article{border:1px solid #30404c;border-radius:18px;background:#17222b;padding:26px}
-    h2{font-size:22px;margin:0 0 10px}
-    p{line-height:1.75;color:#adbbc5;margin:0 0 24px}
-    a.download{display:block;text-align:center;text-decoration:none;background:#b8e7ec;color:#102027;padding:15px;border-radius:10px;font-weight:700}
-    a.download:focus-visible{outline:3px solid white;outline-offset:4px}
-    footer{font-size:12px;color:#8a9ba7;line-height:1.8;margin-top:20px}
-  </style>
+  <meta name="theme-color" content="#F7F8FC">
+  <meta name="description" content="查看三创的 Android 应用、安装要求和真实发行渠道。">
+  <title>应用下载 · 三创</title>
+  <link rel="stylesheet" href="../assets/com-design.css">
+  <link rel="stylesheet" href="../assets/downloads.css">
 </head>
 <body>
-  <main>
-    <div class="eyebrow">3C PROTOTYPE · ANDROID</div>
-    <h1>三创原型下载</h1>
-    <article>
-      <h2>Chromium 版</h2>
-      <p>v0.2.0-rc.1 · Android 10+ · ARM64<br>安装包 303 MiB · 测试版本</p>
-      <a class="download" href="./3c.apk" download="3C-Prototype-Chromium-v0.2.0-rc.1.apk">下载 APK</a>
-    </article>
-    <footer>来源：sanchuang-dev/3c-app-prototype 的已签名 GitHub Release。仅用于原型测试，安装前请确认设备版本与芯片架构。</footer>
+  <header class="shell site-header">
+    <a class="brand" href="../" aria-label="返回三创原型体验中心"><span class="brand-symbol" aria-hidden="true">3C</span><span>三创 · 原型体验中心</span></a>
+    <nav class="top-nav" aria-label="主导航"><a href="../">探索原型</a><a href="./" aria-current="page">应用下载</a></nav>
+  </header>
+  <main class="shell page" id="main">
+    <nav class="breadcrumb" aria-label="当前位置"><a href="../">体验中心</a><span aria-hidden="true">/</span><span aria-current="page">应用下载</span></nav>
+    <section class="page-intro" aria-labelledby="page-title">
+      <p class="eyebrow">APPS / DISTRIBUTION</p>
+      <h1 id="page-title">应用下载</h1>
+      <p class="intro">选择应用，查看版本、适用设备和测试环境。安装包来自项目现有的发布渠道。</p>
+    </section>
+    <section aria-labelledby="apps-title">
+      <div class="section-head"><h2 id="apps-title">选择应用</h2><p class="section-hint">2 个应用</p></div>
+      <div class="app-grid">
+        <a class="app-tile" href="./chromium/" aria-label="查看 3C Chromium 下载">
+          <div class="app-tile-top"><div class="app-glyph chromium"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="22"/><ellipse cx="32" cy="32" rx="10" ry="22"/><path d="M10 32h44M16 19h32M16 45h32"/></svg></div><span class="app-tag">Android 10+</span></div>
+          <div><h3 class="app-name">3C Chromium</h3><p class="app-subtitle">浏览器原型 · ARM64 · 已签名预览版本</p></div>
+          <div class="app-tile-foot"><span>查看版本与下载</span><span class="arrow" aria-hidden="true">↗</span></div>
+        </a>
+        <a class="app-tile" href="./jianqu/" aria-label="查看见趣闺蜜机下载">
+          <div class="app-tile-top"><div class="app-glyph"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="12" y="13" width="40" height="36" rx="10"/><path d="M22 49l-4 8 13-8M23 30h3m12 0h3M24 39q8 6 16 0" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span class="app-tag">Android 11+</span></div>
+          <div><h3 class="app-name">见趣 · 闺蜜机</h3><p class="app-subtitle">智能陪伴 Launcher · Dev / Test 测试渠道</p></div>
+          <div class="app-tile-foot"><span>查看版本与下载</span><span class="arrow" aria-hidden="true">↗</span></div>
+        </a>
+      </div>
+    </section>
+    <a class="back-link bottom-back" href="../"><span aria-hidden="true">←</span> 返回原型体验中心</a>
   </main>
+  <footer class="shell site-footer"><span>© 三创 · 应用下载</span><a href="../">原型体验中心</a></footer>
 </body>
 </html>
