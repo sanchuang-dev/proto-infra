@@ -5,23 +5,32 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="robots" content="noindex,nofollow">
   <title>三创原型 · 下载</title>
+  <meta name="theme-color" content="#f7f6f1">
   <style>
-    :root{color-scheme:dark;font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+    /* Match the proto portal's pinned lab palette without introducing a second page layout. */
+    :root{color-scheme:light;font-family:"PingFang SC","Microsoft YaHei",system-ui,sans-serif;color:#202521;background:#f7f6f1;font-synthesis:none;
+      --accent:#476b5e;--surface:#e4ede9;--ink:#214a40;--muted:#737970;--rule:#ddded5;--focus:#b76d40}
     *{box-sizing:border-box}
-    body{margin:0;min-height:100vh;display:grid;place-items:center;background:#10151a;color:#f3f6f8;padding:24px}
-    main{width:min(100%,520px)}
-    .eyebrow{font-size:12px;letter-spacing:.16em;color:#81a4b5}
-    h1{font-size:clamp(28px,6vw,38px);margin:12px 0 26px;font-weight:650}
-    article{border:1px solid #30404c;border-radius:18px;background:#17222b;padding:26px}
-    h2{font-size:22px;margin:0 0 10px}
-    p{line-height:1.75;color:#adbbc5;margin:0 0 24px}
-    a.download{display:block;text-align:center;text-decoration:none;background:#b8e7ec;color:#102027;padding:15px;border-radius:10px;font-weight:700}
-    a.download:focus-visible{outline:3px solid white;outline-offset:4px}
-    footer{font-size:12px;color:#8a9ba7;line-height:1.8;margin-top:20px}
+    body{margin:0;min-height:100vh;background:#f7f6f1;padding:clamp(24px,5vw,72px)}
+    a{color:inherit;text-decoration:none}
+    :focus-visible{outline:3px solid var(--focus);outline-offset:4px}
+    main{width:min(100%,680px);margin:0 auto}
+    .back{display:inline-block;color:var(--accent);font-size:13px;font-weight:700;padding:8px 0;margin-bottom:42px}
+    .back:hover{text-decoration:underline;text-underline-offset:4px}
+    .eyebrow{font-size:11px;letter-spacing:.22em;font-weight:700;color:#526c5f}
+    h1{font-size:clamp(34px,6vw,54px);line-height:1.15;letter-spacing:-.045em;margin:19px 0 36px;font-weight:600}
+    article{border:1px solid var(--rule);border-radius:21px;background:var(--surface);color:var(--ink);padding:clamp(24px,4vw,34px)}
+    h2{font-size:clamp(22px,4vw,28px);letter-spacing:-.025em;font-weight:650;margin:0 0 10px}
+    p{line-height:1.8;color:#526c5f;margin:0 0 24px;font-size:14px}
+    a.download{display:block;text-align:center;background:#2b5248;color:#fff;padding:15px;border-radius:10px;font-size:13px;font-weight:720}
+    a.download:hover{background:#214a40}
+    footer{font-size:12px;color:#858b82;line-height:1.9;margin-top:28px}
+    @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}}
   </style>
 </head>
 <body>
   <main>
+    <a class="back" href="../" aria-label="返回三创原型演示中心">← 返回原型演示中心</a>
     <div class="eyebrow">3C PROTOTYPE · ANDROID</div>
     <h1>三创原型下载</h1>
     <article>

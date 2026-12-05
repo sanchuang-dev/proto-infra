@@ -61,6 +61,10 @@ jobs:
           cmp "$RUNNER_TEMP/generated-portal/index.html" "$RUNNER_TEMP/actual-portal.html"
           ! grep -Fq 'class="project-repo"' "$RUNNER_TEMP/actual-portal.html"
           ! grep -Fq 'GitHub 项目仓库 ↗' "$RUNNER_TEMP/actual-portal.html"
-          test "$(grep -o 'class="open-link"' "$RUNNER_TEMP/actual-portal.html" | wc -l)" -eq 7
+          test "$(grep -o 'class="open-link"' "$RUNNER_TEMP/actual-portal.html" | wc -l)" -eq 8
+          grep -Fq 'href="./d/"' "$RUNNER_TEMP/actual-portal.html"
+          grep -Fq '07 个公开原型 · 01 个下载入口' "$RUNNER_TEMP/actual-portal.html"
+          curl -fsSL --retry 3 --max-time 20 https://proto.3cgroup.cn/d/ -o "$RUNNER_TEMP/download-page.html"
+          grep -Fq 'href="./3c.apk"' "$RUNNER_TEMP/download-page.html"
           echo "LIVE_PORTAL_REPO_BUTTONS=none"
           echo "LIVE_PORTAL_MATCHES_GENERATED_LAB_TEMPLATE=yes"

@@ -49,7 +49,25 @@ html, removed = repo_link.subn("", html)
 if removed != 6 or 'class="project-repo"' in html or 'GitHub 项目仓库 ↗' in html:
     raise SystemExit(f"Unexpected repository-link count or residual action: {removed}")
 print(f"PROTO_PORTAL_REPO_LINKS_REMOVED={removed}")
-if (html.count('class="project ') != 7 or
+
+# /d/ is a distribution utility on this host, not an eighth lab prototype.
+# Render it with the canonical lab card classes without modifying upstream demos.json.
+download_card = """        <a class="project local" href="./d/" aria-label="打开 Android 原型下载中心">
+          <div class="art" aria-hidden="true"></div>
+          <div class="project-top"><span class="project-id">RESOURCE / 01</span><span class="project-type">版本与安装包</span></div>
+          <div class="project-content"><span class="category">ANDROID · PROTOTYPE DOWNLOADS</span>
+            <h3>原型下载中心</h3>
+            <p class="project-description">下载三创 Android 原型安装包，查看见趣闺蜜机 Dev / Test 测试渠道。安装前请阅读版本与设备要求。</p>
+            <div class="chips"><span class="chip">Chromium</span><span class="chip">见趣闺蜜机</span><span class="chip">Dev / Test</span></div>
+            <div class="open-link"><span>查看下载</span><span aria-hidden="true">↗</span></div>
+          </div>
+        </a>"""
+grid_end = '\n      </div>\n    </section>\n    <aside class="meta-strip">'
+if html.count(grid_end) != 1 or html.count("07 个公开原型") != 1:
+    raise SystemExit("Unexpected upstream demo grid or count")
+html = html.replace(grid_end, '\n' + download_card + grid_end, 1)
+html = html.replace("07 个公开原型", "07 个公开原型 · 01 个下载入口", 1)
+if (html.count('class="project ') != 8 or
         "让想法" not in html or
         "先被看见" not in html or
         "三创 · 演示中心" not in html or
