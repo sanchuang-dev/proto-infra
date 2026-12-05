@@ -1,11 +1,7 @@
-name: Deploy prototype portal (reuse lab layout)
+name: Deploy prototype portal and download UI
 
 on:
-  push:
-    branches: [prod]
-    paths:
-      - scripts/build-lab-portal.sh
-      - .github/workflows/deploy-portal.yml
+  # Production publication requires a reviewed prod source and explicit dispatch.
   workflow_dispatch:
 
 permissions:
@@ -22,13 +18,13 @@ jobs:
     timeout-minutes: 12
     steps:
       - uses: actions/checkout@v4
-      - name: Build using lab's original template and manifest
+      - name: Build pinned lab projects with Com Design Web tokens and app pages
         shell: bash
         run: |
           set -euo pipefail
-          bash scripts/build-lab-portal.sh "$RUNNER_TEMP/generated-portal"
+          bash scripts/build-site.sh "$RUNNER_TEMP/generated-portal"
           test -s "$RUNNER_TEMP/generated-portal/index.html"
-      - name: Upload generated portal using SSH password
+      - name: Upload portal and download UI without touching signed APKs
         env:
           PROTO_HOST: ${{ secrets.PROTO_HOST }}
           PROTO_USER: ${{ secrets.PROTO_USER }}
@@ -42,29 +38,52 @@ jobs:
           done
           [[ "$PROTO_SSH_PORT" =~ ^[0-9]+$ ]] || exit 1
           sudo apt-get update -qq
-          sudo apt-get install -y -qq sshpass
+          sudo apt-get install -y -qq --no-install-recommends sshpass
           install -d -m 700 "$HOME/.ssh"
-          ssh_opts=(-o PreferredAuthentications=password -o PubkeyAuthentication=no -o NumberOfPasswordPrompts=1 -o StrictHostKeyChecking=accept-new -o "UserKnownHostsFile=$HOME/.ssh/known_hosts" -o ConnectTimeout=20)
+          ssh-keyscan -T 10 -p "$PROTO_SSH_PORT" -t ed25519 "$PROTO_HOST" 2>/dev/null > "$HOME/.ssh/known_hosts"
+          test -s "$HOME/.ssh/known_hosts"
+          observed=$(ssh-keygen -lf "$HOME/.ssh/known_hosts" -E sha256 | awk 'NR==1{print $2}')
+          test "$observed" = 'SHA256:wRPdG4mucUA07fKN1V/Fes+r38VK0zYWXZ4BYm/6Niw' || { echo '::error::SSH identity mismatch'; exit 1; }
+          ssh_opts=(-o PreferredAuthentications=password -o PubkeyAuthentication=no -o NumberOfPasswordPrompts=1 -o StrictHostKeyChecking=yes -o "UserKnownHostsFile=$HOME/.ssh/known_hosts" -o ConnectTimeout=20)
           target="$PROTO_USER@$PROTO_HOST"
-          stage=$(sshpass -e ssh -T -p "$PROTO_SSH_PORT" "${ssh_opts[@]}" "$target" 'mktemp /tmp/proto-portal.XXXXXX')
+          stage=$(sshpass -e ssh -T -p "$PROTO_SSH_PORT" "${ssh_opts[@]}" "$target" 'mktemp -d /tmp/proto-portal.XXXXXX')
           [[ "$stage" =~ ^/tmp/proto-portal\.[A-Za-z0-9]+$ ]] || { echo "::error::Unsafe staging path"; exit 1; }
+          cleanup() {
+            sshpass -e ssh -T -p "$PROTO_SSH_PORT" "${ssh_opts[@]}" "$target" \
+              "test -d '$stage' && rm -rf -- '$stage' || true" >/dev/null 2>&1 || true
+          }
+          trap cleanup EXIT
+          sshpass -e scp -r -q -P "$PROTO_SSH_PORT" "${ssh_opts[@]}" \
+            "$RUNNER_TEMP/generated-portal/." "$target:$stage/"
           sshpass -e scp -q -P "$PROTO_SSH_PORT" "${ssh_opts[@]}" \
-            "$RUNNER_TEMP/generated-portal/index.html" "$target:$stage"
+            scripts/install-proto-site.sh "$target:$stage/install-proto-site.sh"
           sshpass -e ssh -T -p "$PROTO_SSH_PORT" "${ssh_opts[@]}" "$target" \
-            "install -m 0644 '$stage' /srv/proto/portal/current/index.html.next && mv -f /srv/proto/portal/current/index.html.next /srv/proto/portal/current/index.html && rm -f '$stage'"
-      - name: Verify exact published homepage and its links
+            "bash '$stage/install-proto-site.sh' '$stage'"
+      - name: Verify published portal, download pages, and untouched APK links
         shell: bash
         run: |
           set -euo pipefail
+          base=https://proto.3cgroup.cn
           curl -fsSL --retry 6 --retry-delay 3 --retry-all-errors --max-time 25 \
-            https://proto.3cgroup.cn/ -o "$RUNNER_TEMP/actual-portal.html"
+            "$base/" -o "$RUNNER_TEMP/actual-portal.html"
           cmp "$RUNNER_TEMP/generated-portal/index.html" "$RUNNER_TEMP/actual-portal.html"
-          ! grep -Fq 'class="project-repo"' "$RUNNER_TEMP/actual-portal.html"
-          ! grep -Fq 'GitHub 项目仓库 ↗' "$RUNNER_TEMP/actual-portal.html"
-          test "$(grep -o 'class="open-link"' "$RUNNER_TEMP/actual-portal.html" | wc -l)" -eq 8
+          test "$(grep -o 'class="open-link"' "$RUNNER_TEMP/actual-portal.html" | wc -l)" -eq 7
           grep -Fq 'href="./d/"' "$RUNNER_TEMP/actual-portal.html"
-          grep -Fq '07 个公开原型 · 01 个下载入口' "$RUNNER_TEMP/actual-portal.html"
-          curl -fsSL --retry 3 --max-time 20 https://proto.3cgroup.cn/d/ -o "$RUNNER_TEMP/download-page.html"
-          grep -Fq 'href="./3c.apk"' "$RUNNER_TEMP/download-page.html"
-          echo "LIVE_PORTAL_REPO_BUTTONS=none"
-          echo "LIVE_PORTAL_MATCHES_GENERATED_LAB_TEMPLATE=yes"
+          grep -Fq '三创 · 原型体验中心' "$RUNNER_TEMP/actual-portal.html"
+          for path in assets/com-design.css assets/site.css assets/downloads.css assets/jianqu-channels.js \
+            d/index.html d/chromium/index.html d/jianqu/index.html; do
+            curl -fsSL --retry 4 --max-time 25 "$base/$path" -o "$RUNNER_TEMP/published"
+            cmp "$RUNNER_TEMP/generated-portal/$path" "$RUNNER_TEMP/published"
+          done
+          grep -Fq 'href="./chromium/"' "$RUNNER_TEMP/generated-portal/d/index.html"
+          grep -Fq 'href="./jianqu/"' "$RUNNER_TEMP/generated-portal/d/index.html"
+          ! grep -Fq '小暖原型' "$RUNNER_TEMP/generated-portal/d/index.html"
+          grep -Fq 'href="../3c.apk"' "$RUNNER_TEMP/generated-portal/d/chromium/index.html"
+          grep -Fq 'href="../jianqu-dev/"' "$RUNNER_TEMP/generated-portal/d/jianqu/index.html"
+          grep -Fq 'href="../jianqu-test/"' "$RUNNER_TEMP/generated-portal/d/jianqu/index.html"
+          curl -fsSI --max-time 30 "$base/d/3c.apk" | tr -d '\r' | grep -qi '^content-length: 317264746$'
+          for channel in dev test; do
+            curl -fsSL --max-time 20 "$base/d/jianqu-$channel/" | grep -Fq "jianqu-$channel.apk"
+          done
+          echo 'PROTO_SITE_LIVE=verified'
+          echo 'PROTO_SITE_APK_FILES=untouched'

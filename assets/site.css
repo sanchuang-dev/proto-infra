@@ -1,0 +1,98 @@
+/* Proto-specific Web presentation. Canonical primitives live in assets/com-design.css. */
+:root{
+  color-scheme:light;
+  font-family:var(--font-family-base);
+  color:var(--color-text-primary);
+  background:var(--color-background);
+}
+html{scroll-behavior:smooth}
+body{background:var(--color-background);color:var(--color-text-primary)}
+a:focus-visible,button:focus-visible{outline:2px solid var(--color-border-focused);outline-offset:3px}
+.skip-link{position:absolute;left:16px;top:-70px;padding:12px 16px;border-radius:var(--radius-control);background:var(--color-surface);color:var(--color-text-brand);z-index:10}
+.skip-link:focus{top:10px}
+.wrap{max-width:1136px;padding-inline:clamp(20px,4.5vw,54px)}
+.site-head{padding-block:20px;border-bottom:1px solid var(--color-border-subtle)}
+.mark{background:var(--com-brand-50);border:1px solid var(--com-brand-200);border-radius:var(--radius-container)}
+.mark:before{border-color:var(--com-brand-600);background:var(--com-brand-100)}
+.mark:after{border-color:var(--com-brand-600);background:var(--com-accent-100)}
+.brand{font-size:16px;font-weight:600;letter-spacing:-.01em}
+.subbrand{color:var(--color-text-tertiary);font-size:10px;letter-spacing:.15em}
+.portal-nav{display:flex;align-items:center;gap:8px}
+.portal-nav a{display:inline-flex;align-items:center;gap:7px;justify-content:center;min-height:40px;padding:8px 14px;color:var(--color-text-secondary);border-radius:var(--radius-control);font-size:14px;font-weight:500;transition:background .18s,color .18s}
+.portal-nav a:hover{background:var(--color-surface-subtle);color:var(--color-text-primary)}
+.portal-nav a[aria-current="page"]{color:var(--color-text-brand);background:var(--com-brand-50)}
+.portal-nav a span{color:var(--com-brand-600)}
+.hero{padding-block:clamp(58px,8vw,100px) clamp(54px,7vw,86px)}
+.hero:after{width:245px;height:245px;right:12px;top:38px;border:1px solid var(--com-brand-200);box-shadow:0 0 0 46px var(--com-brand-50),0 0 0 47px var(--com-brand-100);opacity:.74}
+.eyebrow{color:var(--color-text-brand);font-size:12px;letter-spacing:.13em}
+.eyebrow:before{background:var(--com-accent-500);height:3px;width:22px;border-radius:3px}
+h1{font-size:clamp(45px,6.4vw,76px);line-height:1.17;letter-spacing:-.04em;font-weight:600;margin:23px 0 20px}
+h1 em{color:var(--com-brand-600)}
+.hero-intro{font-size:16px;line-height:1.85;color:var(--color-text-secondary)}
+.section-top{align-items:flex-end;margin-bottom:22px}
+.section-top h2{font-size:28px;letter-spacing:-.025em;font-weight:600}
+.overline{font-size:12px;letter-spacing:.09em;color:var(--color-text-tertiary)}
+.collection-note{font-size:12px;color:var(--color-text-tertiary)}
+.demo-grid{gap:16px}
+.project,.project.local,.project.botanical,.project.mirror{background:var(--color-surface);color:var(--color-text-primary)}
+.project{min-height:338px;border:1px solid var(--color-border-subtle);border-radius:var(--radius-container);padding:28px;box-shadow:none;transition:border-color .2s,transform .2s}
+.project:hover{border-color:var(--com-brand-200);transform:translateY(-3px);box-shadow:none}
+.project:focus-visible{border-color:var(--com-brand-500)}
+.project-top{gap:12px}
+.project-id{font-size:11px;letter-spacing:.07em;color:var(--color-text-tertiary);opacity:1}
+.project-type{font-size:11px;border:0;background:var(--color-surface-subtle);padding:6px 10px;color:var(--color-text-secondary);border-radius:var(--radius-control);opacity:1}
+.project .art{inset:0;opacity:1;overflow:hidden}
+.project .art:before,.project .art:after{box-shadow:none;transform:none;opacity:1}
+.project.local .art:before,.project.botanical .art:before,.project.mirror .art:before{
+  content:"";position:absolute;top:52px;right:30px;left:auto;bottom:auto;width:104px;height:104px;
+  border:1px solid var(--com-brand-200);background:var(--com-brand-50);border-radius:24px;
+  transform:rotate(-13deg);box-shadow:none
+}
+.project.local .art:after,.project.botanical .art:after,.project.mirror .art:after{
+  content:"";position:absolute;right:57px;top:79px;width:50px;height:50px;
+  border:8px solid var(--com-brand-400);border-radius:50%;background:transparent;
+  transform:rotate(0deg);box-shadow:none
+}
+.project.botanical .art:before{background:var(--com-accent-50);border-color:var(--com-accent-100)}
+.project.botanical .art:after{border-color:var(--com-accent-500);border-radius:12px;transform:rotate(18deg)}
+.project.mirror .art:before{background:var(--com-brand-50);border-color:var(--com-brand-200)}
+.project.mirror .art:after{border:7px solid var(--com-brand-500);border-radius:17px;width:42px;height:56px;right:61px;top:76px}
+.project:nth-child(4n) .art:before{background:var(--com-accent-50);border-color:var(--com-accent-100)}
+.project:nth-child(4n) .art:after{border-color:var(--com-accent-500)}
+.project-content{max-width:100%;padding-top:92px}
+.category{font-size:11px;letter-spacing:.1em;color:var(--color-text-brand);opacity:1}
+.project h3{font-size:clamp(23px,2.4vw,29px);letter-spacing:-.025em;line-height:1.35;font-weight:600;margin:10px 0}
+.project-description{font-size:14px;line-height:1.65;color:var(--color-text-secondary);opacity:1;max-width:450px;margin-bottom:12px}
+.chips{gap:6px;margin-bottom:18px}
+.chip{padding:5px 9px;color:var(--color-text-secondary);border:1px solid var(--color-border-subtle);border-radius:var(--radius-xs);font-size:11px;opacity:1}
+.open-link{color:var(--color-text-brand);border-color:var(--color-border-subtle);padding-top:14px;font-size:13px}
+.open-link span:last-child{width:30px;height:30px;border:1px solid var(--com-brand-200);border-radius:var(--radius-control)}
+.resource-zone{margin-top:36px;display:grid;grid-template-columns:94px minmax(0,1fr) auto;align-items:center;gap:24px;padding:24px;border:1px solid var(--color-border-subtle);border-radius:var(--radius-container);background:var(--color-surface)}
+.resource-art{width:94px;height:94px;position:relative;background:var(--com-brand-50);border:1px solid var(--com-brand-100);border-radius:var(--radius-container);overflow:hidden}
+.resource-art:before{content:"";position:absolute;width:52px;height:52px;border-radius:16px;background:var(--com-brand-100);left:12px;top:14px;transform:rotate(-13deg)}
+.resource-art:after{content:"";position:absolute;width:45px;height:45px;border-radius:50%;border:7px solid var(--com-accent-500);right:5px;bottom:6px}
+.resource-eyebrow{margin:0 0 6px;font-size:11px;font-weight:600;letter-spacing:.11em;color:var(--com-brand-600)}
+.resource-title{font-size:20px;margin:0 0 6px;font-weight:600}
+.resource-description{margin:0;color:var(--color-text-secondary);font-size:14px;line-height:1.65}
+.resource-link{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 16px;border-radius:var(--radius-control);background:var(--com-brand-500);color:white;font-size:14px;font-weight:600;white-space:nowrap}
+.resource-link:hover{background:var(--com-brand-700)}
+.meta-strip{border-color:var(--color-border-subtle);padding:26px 0 34px;margin-top:22px}
+.meta-symbol{border-color:var(--color-border-subtle);color:var(--color-text-brand)}
+.meta-strip p{color:var(--color-text-secondary)}
+footer{border-color:var(--color-border-subtle);color:var(--color-text-tertiary)}
+@media(max-width:760px){
+  .site-head{padding-block:16px;align-items:flex-start;flex-wrap:wrap}
+  .site-head .portal-nav{width:100%}
+  .hero-intro{overflow-wrap:anywhere}
+  .portal-nav{gap:0}.portal-nav a{font-size:12px;padding:8px 9px}
+  .hero{padding-block:56px 52px}.hero:after{width:148px;height:148px;right:-70px}
+  .demo-grid{grid-template-columns:1fr;gap:12px}
+  .project{min-height:300px;padding:24px}
+  .resource-zone{grid-template-columns:64px 1fr;gap:14px;padding:16px}
+  .resource-art{width:64px;height:64px}
+  .resource-art:before{width:35px;height:35px;left:8px}
+  .resource-art:after{width:29px;height:29px;border-width:5px}
+  .resource-link{grid-column:1/-1;width:100%}
+}
+@media(max-width:410px){.brand{font-size:13px}.subbrand{font-size:9px}.portal-nav a{padding:7px}.project .art:before{width:92px;height:92px}.section-top{align-items:flex-start}}
+@media(prefers-reduced-motion:reduce){.project,.portal-nav a{transition:none}.project:hover{transform:none}}
