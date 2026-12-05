@@ -49,10 +49,43 @@ html, removed = repo_link.subn("", html)
 if removed != 6 or 'class="project-repo"' in html or 'GitHub 项目仓库 ↗' in html:
     raise SystemExit(f"Unexpected repository-link count or residual action: {removed}")
 print(f"PROTO_PORTAL_REPO_LINKS_REMOVED={removed}")
+
+# Proto has its own hosting shell and shared Com Design stylesheet.
+# Project data and all seven prototype cards continue to come from upstream.
+styles = '<link rel="stylesheet" href="./assets/com-design.css">\n  <link rel="stylesheet" href="./assets/site.css">'
+if html.count("</style>") != 1:
+    raise SystemExit("Unexpected upstream stylesheet")
+html = html.replace("</style>", "</style>\n  " + styles, 1)
+if html.count('content="#f7f6f1"') != 1:
+    raise SystemExit("Unexpected theme-color")
+html = html.replace('content="#f7f6f1"', 'content="#F7F8FC"', 1)
+html = html.replace("三创 · 客户演示中心", "三创 · 原型体验中心", 1)
+html = html.replace("三创 · 演示中心", "三创 · 原型体验中心", 1)
+html = html.replace('<body>', '<body>\n  <a class="skip-link" href="#collection-title">跳转到项目列表</a>', 1)
+header = '<div class="head-right"><span class="head-dot" aria-hidden="true"></span><span>交互原型展示</span></div>'
+nav = '<nav class="portal-nav" aria-label="主导航"><a href="#collection-title" aria-current="page">探索原型</a><a href="./d/">应用下载 <span aria-hidden="true">↗</span></a></nav>'
+if html.count(header) != 1:
+    raise SystemExit("Unexpected upstream header")
+html = html.replace(header, nav, 1)
+resource = """    <section class="resource-zone" aria-labelledby="download-title">
+      <div class="resource-art" aria-hidden="true"></div>
+      <div>
+        <p class="resource-eyebrow">APPS / DISTRIBUTION</p>
+        <h2 id="download-title" class="resource-title">应用下载</h2>
+        <p class="resource-description">查看 Chromium 与见趣闺蜜机的 Android 安装包、版本和测试渠道。</p>
+      </div>
+      <a class="resource-link" href="./d/">选择应用 <span aria-hidden="true">↗</span></a>
+    </section>
+"""
+boundary='    </section>\n    <aside class="meta-strip">'
+if html.count(boundary) != 1:
+    raise SystemExit("Unexpected upstream grid boundary")
+html = html.replace(boundary, '    </section>\n' + resource + '    <aside class="meta-strip">', 1)
 if (html.count('class="project ') != 7 or
+        html.count('href="./d/"') != 2 or
         "让想法" not in html or
         "先被看见" not in html or
-        "三创 · 演示中心" not in html or
+        "三创 · 原型体验中心" not in html or
         "<!--DEMO_CARDS-->" in html or
         "<!--DEMO_COUNT-->" in html):
     raise SystemExit("Unexpected upstream portal structure")
